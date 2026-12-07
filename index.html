@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>STILL — 오늘의 할 일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="wordmark" href="#top" aria-label="STILL 홈">STILL<span>.</span></a>
+            <p class="topbar-note">MAKE SPACE FOR WHAT MATTERS</p>
+            <div class="today-chip"><span class="live-dot"></span><span id="top-today">TODAY</span></div>
+        </header>
+
+        <main id="top">
+            <section class="intro" aria-labelledby="page-title">
+                <p class="eyebrow">YOUR PERSONAL PLANNER <span>—</span> <span id="today-label"></span></p>
+                <div class="intro-row">
+                    <h1 id="page-title">오늘에 집중하세요<span>.</span></h1>
+                    <p class="intro-copy">복잡한 하루를 가볍게 정리하고,<br>중요한 일부터 하나씩 끝내보세요.</p>
+                </div>
+            </section>
+
+            <section class="planner" aria-label="월간 할 일 플래너">
+                <div class="calendar-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MONTHLY OVERVIEW</p>
+                            <h2 id="month-title"></h2>
+                        </div>
+                        <div class="month-controls" aria-label="달력 월 이동">
+                            <button class="icon-button" id="previous-month" type="button" aria-label="이전 달">←</button>
+                            <button class="icon-button" id="next-month" type="button" aria-label="다음 달">→</button>
+                        </div>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="월간 달력"></div>
+                    <div class="calendar-legend"><span class="legend-today"></span> 오늘 <span class="legend-task"></span> 할 일 있음</div>
+                </div>
+
+                <aside class="tasks-panel" aria-labelledby="selected-date-title">
+                    <div class="tasks-heading">
+                        <div>
+                            <p class="eyebrow" id="selected-date-caption">SELECTED DAY</p>
+                            <h2 id="selected-date-title"></h2>
+                        </div>
+                        <div class="task-progress" id="task-progress" aria-live="polite">0 / 0</div>
+                    </div>
+
+                    <form id="task-form" class="task-form">
+                        <label class="visually-hidden" for="task-title">할 일 제목</label>
+                        <input id="task-title" name="title" type="text" maxlength="80" placeholder="새로운 할 일 입력" autocomplete="off" required>
+                        <label class="visually-hidden" for="task-priority">우선순위</label>
+                        <select id="task-priority" name="priority" aria-label="우선순위">
+                            <option value="normal">보통</option>
+                            <option value="low">여유</option>
+                            <option value="urgent">긴급</option>
+                        </select>
+                        <button class="add-button" type="submit" aria-label="할 일 추가">+</button>
+                    </form>
+
+                    <div class="task-list-wrap">
+                        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+                        <div class="empty-state" id="empty-state">
+                            <span class="empty-mark">＋</span>
+                            <p>아직 등록된 할 일이 없습니다.</p>
+                            <span>위 입력창에서 오늘의 첫 할 일을 추가해보세요.</span>
+                        </div>
+                    </div>
+
+                    <div class="tasks-footer"><span id="task-summary">일정은 이 브라우저에 자동 저장됩니다.</span><span class="footer-mark">STILL / 01</span></div>
+                </aside>
+            </section>
+        </main>
+
+        <footer class="page-footer"><span>ONE THING AT A TIME.</span><span>STILL PLANNER</span></footer>
+    </div>
+</body>
+</html>
