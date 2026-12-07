@@ -51,6 +51,10 @@ button { color: inherit; }
 .topbar-note { color: #777d77; font-size: 10px; letter-spacing: .16em; }
 .today-chip { display: flex; gap: 9px; align-items: center; color: var(--green); font-size: 10px; letter-spacing: .12em; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px #39ff1488; }
+.sync-state { display: flex; align-items: center; gap: 6px; color: #858c85; font-size: 9px; letter-spacing: .02em; }
+.sync-state .live-dot { width: 5px; height: 5px; background: #777e77; box-shadow: none; }
+.sync-state.is-connected .live-dot { background: var(--green); box-shadow: 0 0 8px #39ff1488; }
+.sync-state.is-error .live-dot { background: var(--pink); box-shadow: 0 0 8px #ff2d7888; }
 
 .intro { padding: 60px 0 37px; }
 .eyebrow { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
@@ -100,7 +104,7 @@ h1 { margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.12; font-weigh
 
 .task-list-wrap { min-height: 245px; flex: 1; }
 .task-list { list-style: none; padding: 0; margin: 8px 0 0; }
-.task-item { display: grid; grid-template-columns: 19px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 53px; border-bottom: 1px solid #1b1f1b; }
+.task-item { display: grid; grid-template-columns: 19px minmax(0, 1fr) auto auto; align-items: center; gap: 11px; min-height: 53px; border-bottom: 1px solid #1b1f1b; }
 .task-check { appearance: none; width: 17px; height: 17px; margin: 0; border: 1px solid #6f796f; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .task-check:checked { border-color: var(--green); background: var(--green); }
 .task-check:checked::after { content: "✓"; color: #000; font-size: 12px; font-weight: 700; }
@@ -110,6 +114,8 @@ h1 { margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.12; font-weigh
 .priority { color: #8c938c; font-family: "DM Mono", "Noto Sans KR", monospace; font-size: 9px; white-space: nowrap; }
 .priority.is-urgent { color: var(--pink); }
 .priority.is-low { color: #6e766e; }
+.delete-task-button { padding: 5px 7px; border: 1px solid #343a34; background: transparent; color: #858c85; font-size: 10px; cursor: pointer; transition: border-color .16s, color .16s, background .16s; }
+.delete-task-button:hover, .delete-task-button:focus-visible { border-color: var(--pink); background: #ff2d7814; color: var(--pink); outline: none; }
 .empty-state { min-height: 205px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #7e857e; }
 .empty-state[hidden] { display: none; }
 .empty-mark { display: grid; place-items: center; width: 31px; height: 31px; margin-bottom: 13px; border: 1px solid #353b35; color: var(--green); font-size: 17px; }
@@ -134,6 +140,8 @@ h1 { margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.12; font-weigh
     .app-shell { width: calc(100% - 28px); }
     .topbar { min-height: 64px; }
     .topbar-note { display: none; }
+    .sync-state { max-width: 175px; }
+    .sync-state > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .intro { padding: 38px 0 27px; }
     .intro-row { display: block; }
     h1 { font-size: 38px; }
